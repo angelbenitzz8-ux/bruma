@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* Un solo contenido, cuatro DESIGN.md. Cada estilo cambia solo variables: color, letra, peso, bordes y radios.
+   El contenido y la estructura no cambian (como pide el prompt del reel). */
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-tinta: var(--tinta);
+  --color-suave: var(--suave);
+  --color-acento: var(--acento);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-linea: var(--linea);
+  --color-superficie: var(--superficie);
+  --color-verde: #22c55e;
+  --font-titulo: var(--f-titulo);
+  --font-texto: var(--f-texto);
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --radius-boton: var(--r-boton);
+  --radius-chip: var(--r-chip);
+  --radius-foto: var(--r-foto);
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-cambio: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root,
+[data-estilo="original"] {
+  --penumbra: 0.5;
+  --r-foto: 4px;
+  /* Café oscuro cálido, serif con itálica y naranja (reel 0.3 s) */
+  --fondo: oklch(17% 0.012 55);
+  --tinta: oklch(94% 0.018 75);
+  --suave: oklch(76% 0.02 70);
+  --acento: oklch(68% 0.15 45);
+  --sobre-acento: oklch(18% 0.02 50);
+  --linea: oklch(94% 0.018 75 / 0.16);
+  --superficie: oklch(22% 0.014 55);
+  --f-titulo: var(--font-serif), Georgia, serif;
+  --f-texto: var(--font-serif), Georgia, serif;
+  --peso-titulo: 400;
+  --peso-texto: 400;
+  --tracking-titulo: -0.01em;
+  --estilo-segunda: italic;
+  --color-segunda: var(--tinta);
+  --r-boton: 999px;
+  --r-chip: 999px;
+  --etiqueta-caso: uppercase;
+  --etiqueta-fuente: var(--font-jetbrains), ui-monospace, monospace;
+  --cabecera: none;
+  color-scheme: dark;
+}
+
+[data-estilo="apple"] {
+  --penumbra: 0;
+  --r-foto: 18px;
+  /* Blanco, mucho aire, SF Pro 600, azul #0066cc, píldora (reel 17 s) */
+  --fondo: #f5f5f7;
+  --tinta: #1d1d1f;
+  --suave: #6e6e73;
+  --acento: #0066cc;
+  --sobre-acento: #ffffff;
+  --linea: rgb(29 29 31 / 0.12);
+  --superficie: #ffffff;
+  --f-titulo: "SF Pro Display", -apple-system, BlinkMacSystemFont, var(--font-sans), sans-serif;
+  --f-texto: "SF Pro Text", -apple-system, BlinkMacSystemFont, var(--font-sans), sans-serif;
+  --peso-titulo: 600;
+  --peso-texto: 400;
+  --tracking-titulo: -0.028em;
+  --estilo-segunda: normal;
+  --color-segunda: var(--tinta);
+  --r-boton: 980px;
+  --r-chip: 980px;
+  --etiqueta-caso: none;
+  --etiqueta-fuente: var(--f-texto);
+  --cabecera: none;
+  color-scheme: light;
+}
+
+[data-estilo="stripe"] {
+  --penumbra: 0;
+  --r-foto: 8px;
+  /* Blanco con degradado mesh morado y rosa arriba, peso 300, #533afd (reel 20.5 s) */
+  --fondo: #ffffff;
+  --tinta: #0a2540;
+  --suave: #425466;
+  --acento: #533afd;
+  --sobre-acento: #ffffff;
+  --linea: rgb(10 37 64 / 0.12);
+  --superficie: #f6f9fc;
+  --f-titulo: var(--font-sans), sans-serif;
+  --f-texto: var(--font-sans), sans-serif;
+  --peso-titulo: 300;
+  --peso-texto: 400;
+  --tracking-titulo: -0.02em;
+  --estilo-segunda: normal;
+  --color-segunda: #533afd;
+  --r-boton: 999px;
+  --r-chip: 6px;
+  --etiqueta-caso: none;
+  --etiqueta-fuente: var(--f-texto);
+  --cabecera: radial-gradient(60% 120% at 85% 0%, #ff9bd1 0%, transparent 60%),
+    radial-gradient(55% 110% at 55% -10%, #a98bff 0%, transparent 62%),
+    radial-gradient(45% 90% at 100% 20%, #ffc4a3 0%, transparent 60%), linear-gradient(#f4f0ff, #ffffff);
+  color-scheme: light;
+}
+
+[data-estilo="linear"] {
+  --penumbra: 0.38;
+  --r-foto: 6px;
+  /* Casi negro, minimalista, segunda línea gris, #5e6ad2, líneas finas (reel 24 s) */
+  --fondo: #010102;
+  --tinta: #f7f8f8;
+  --suave: #8a8f98;
+  --acento: #5e6ad2;
+  --sobre-acento: #ffffff;
+  --linea: rgb(255 255 255 / 0.08);
+  --superficie: #0f1011;
+  --f-titulo: var(--font-sans), sans-serif;
+  --f-texto: var(--font-sans), sans-serif;
+  --peso-titulo: 510;
+  --peso-texto: 400;
+  --tracking-titulo: -0.022em;
+  --estilo-segunda: normal;
+  --color-segunda: #8a8f98;
+  --r-boton: 6px;
+  --r-chip: 6px;
+  --etiqueta-caso: none;
+  --etiqueta-fuente: var(--f-texto);
+  --cabecera: none;
+  color-scheme: dark;
+}
+
+/* Geometría de la mesa medida en el reel (cuadro 0.3 s): diámetro 1.8 × ancho, centro al 65 % del ancho y 0.37 ×
+   ancho por debajo de la pantalla; la taza activa queda arriba (−92°) a 0.39·d del centro. */
+#inicio {
+  --d: 180vw;
+  --cx: 65vw;
+  --cy: calc(100svh + 37vw);
+  --taza-x: calc(var(--cx) - 0.014 * var(--d));
+  --taza-y: calc(var(--cy) - 0.37 * var(--d));
+  --chip-x: calc(var(--taza-x) + 0.085 * var(--d));
+  --chip-y: calc(var(--taza-y) + 0.06 * var(--d));
+}
+#inicio {
+  --prod: 16%;
+}
+@media (orientation: portrait) {
+  /* En vertical: texto arriba, la mesa entra por abajo y la taza queda hacia el 62 % del alto. */
+  #inicio {
+    --d: 230vw;
+    --cx: 56vw;
+    --cy: calc(100svh + 30vw);
+    --prod: 19%;
+    --chip-x: calc(var(--taza-x) + 0.06 * var(--d));
+    --chip-y: calc(var(--taza-y) + 0.075 * var(--d));
+  }
+}
+
+/* La mesa: baldosa calcárea repetida + canto de madera, todo en un círculo que gira. */
+.mesa {
+  border-radius: 50%;
+  background-image: radial-gradient(closest-side, transparent 0 95.6%, #22120a 95.7%, #6e4628 96.9%, #8a5a33 97.6%, #4a2b17 98.8%, #1a0d05 100%),
+    radial-gradient(closest-side, transparent 86%, rgb(0 0 0 / 0.28) 95.5%), url("/img/baldosa.webp");
+  background-size: 100% 100%, 100% 100%, calc(var(--d) * 0.085) calc(var(--d) * 0.085);
+  background-position: center;
+  box-shadow: 0 50px 140px -40px rgb(0 0 0 / 0.65);
+  will-change: rotate;
+}
+/* Penumbra sobre la mesa en los estilos oscuros (Original y Linear del reel se ven en luz baja). */
+.mesa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(closest-side, rgb(10 6 3 / 0.15) 55%, rgb(10 6 3 / 0.85) 100%), rgb(10 6 3 / 0.35);
+  opacity: var(--penumbra);
+  transition: opacity 400ms var(--ease-salida);
+}
+
+html {
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--f-texto);
+}
+
+.titulo {
+  font-family: var(--f-titulo);
+  font-weight: var(--peso-titulo);
+  letter-spacing: var(--tracking-titulo);
+}
+.segunda {
+  font-style: var(--estilo-segunda);
+  color: var(--color-segunda);
+}
+.etiqueta {
+  font-family: var(--etiqueta-fuente);
+  text-transform: var(--etiqueta-caso);
+  letter-spacing: 0.06em;
+}
+[data-estilo="original"] .etiqueta {
+  letter-spacing: 0.14em;
+}
+
+/* Letras del título: entran desde abajo con máscara al cambiar de producto (reel 17-20 s) */
+@keyframes subir {
+  from {
+    transform: translateY(105%);
+  }
+}
+.letra {
+  display: inline-block;
+  animation: subir 700ms var(--ease-salida) both;
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.aparece {
+  animation: aparecer 600ms var(--ease-salida) both;
+}
+
+/* Cambio de estilo: la versión nueva se revela detrás de una línea diagonal verde (reel 1.2 s y 30.3 s) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: barrido 800ms var(--ease-cambio) both;
+}
+@keyframes barrido {
+  from {
+    clip-path: polygon(0 0, 0 0, -24% 100%, -24% 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 124% 0, 100% 100%, -24% 100%);
+  }
+}
+::view-transition-old(linea-verde) {
+  display: none;
+}
+::view-transition-new(linea-verde) {
+  animation: cruzar 800ms var(--ease-cambio) both;
+}
+@keyframes cruzar {
+  from {
+    transform: translateX(-12vw);
+  }
+  to {
+    transform: translateX(112vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letra,
+  .aparece {
+    animation: none;
+  }
+}
